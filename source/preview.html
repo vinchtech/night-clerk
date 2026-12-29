@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Clerk</title>
+<style>
+@font-face { font-family: "Night Clerk"; src: url("data:font/woff2;base64,FONT") format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html { background: #0a0909; color: #f1eeea; font: 16px/1.5 system-ui, sans-serif; }
+body { padding: clamp(20px, 5vw, 80px); max-width: 1500px; margin: auto; overflow-x: hidden; }
+.n { font-family: "Night Clerk", serif; font-weight: 400; line-height: 1.2; }
+h1 { color: #dc2440; font-size: min(60vw, 900px); line-height: 1.05 !important; margin-left: -.02em; white-space: nowrap; }
+h2 { font: 600 16px/1.5 system-ui, sans-serif; margin: clamp(56px, 8vw, 110px) 0 20px; }
+.lines { font-size: min(20vw, 230px); }
+.lines i { font-style: normal; color: #dc2440; }
+.names { font-size: min(15vw, 120px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); column-gap: 60px; }
+.try { width: 100%; font-size: min(20vw, 200px); background: none; border: 0; border-bottom: 1px solid #5a524f; color: inherit; padding: 0 0 .1em; border-radius: 0; }
+.try:focus-visible { outline: 2px solid #dc2440; outline-offset: 6px; }
+label { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; min-height: 44px; cursor: pointer; }
+input[type=checkbox] { width: 20px; height: 20px; accent-color: #dc2440; }
+body:has(#lean:not(:checked)) .n { font-feature-settings: "calt" 0; }
+.all { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); font-size: 54px; text-align: center; }
+.all span { padding: 6px 0; line-height: 1.45; }
+.sizes p { overflow-wrap: anywhere; margin-bottom: 14px; }
+</style>
+<body>
+<h1 class="n">BLOOD</h1>
+<div class="n lines"><div>Written in Blood</div><div><i>Take responsibility</i></div><div>Room 237</div></div>
+
+<h2>Type your own</h2>
+<input class="n try" value="Front Desk" aria-label="Your own text" spellcheck="false" maxlength="60">
+<br><label><input type="checkbox" id="lean" checked> Odd letters</label>
+
+<h2>Names, versions and code</h2>
+<div class="n names"><div>Night Shift</div><div>room_key { }</div><div>Elevator 0.4.1</div><div>fn main() -&gt; Room</div><div>Blood 0.0.25</div><div>[lobby] &lt;T&gt; = #237</div><div>MOTEL &amp; Co.</div><div>~/hotel/floor-2</div></div>
+
+<h2>Every character</h2>
+<div class="n all">CHARS</div>
+
+<h2>Sizes</h2>
+<div class="n sizes"><p style="font-size:100px">Good morning. Your room is ready.</p><p style="font-size:72px">Good morning. Your room is ready.</p><p style="font-size:48px">Good morning. Your room is ready.</p><p style="font-size:36px">Good morning. Your room is ready.</p></div>
+</body>
+</html>
