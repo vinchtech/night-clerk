@@ -52,6 +52,12 @@ for s, want in WORDS.items():
     ok &= good
     print(f"{s:22} -> {seen():22} {'ok' if good else 'WRONG, expected '+want}")
 
+for typed, pasted in {"BLOOD": "\ue002L\ue000\ue001D", "Blood": "\ue002l\ue010\ue011d"}.items():       # the words to copy, for apps without `calt`
+    good = [g[::2] for g in shape(font, pasted)] == [g[::2] for g in shape(font, typed)] == [g[::2] for g in shape(font, pasted, calt=False)]
+    ok &= good
+    print(f"{typed} to copy {'ok' if good else 'WRONG'}")
+
+
 def solid(name):
     return unary_union([Polygon(dense(p, f)).buffer(0) for p, f in contours(t, name)]).simplify(.5)      # half a unit of 2000: far fewer points, same distances
 

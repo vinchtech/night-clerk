@@ -23,7 +23,7 @@ from shapely.ops import polygonize, unary_union
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORIGIN = os.path.join(HERE, "cormorant", "CormorantSC-Bold.ttf")
 FONTS = os.path.join(HERE, "..", "fonts")
-NAME, FILE, VERSION = "Night Clerk", "NightClerk", "1.000"
+NAME, FILE, VERSION = "Night Clerk", "NightClerk", "1.001"
 AUTHORS = "The Night Clerk Authors"
 COPYRIGHT = f"Copyright 2026 {AUTHORS}. Based on Cormorant: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)"
 
@@ -43,6 +43,8 @@ BAR = {"A": .5, "E": .52, "B": .54, "R": .52}          # where the crossbar sits
 # the second versions: width, height of the crossbar, mirrored, tilt
 ODD = {"slit": ("O", .36, 0, 0, 0), "tilt": ("O", .66, 0, 1, TILT), "high": ("B", .60, .70, 0, 0), "low": ("A", .62, .17, 0, 0),
        "mirror": ("N", .60, 0, 1, 0), "up": ("E", .58, .68, 0, 0), "down": ("R", .60, .38, 0, 0)}
+# the second versions have a character of their own too, for apps that ignore `calt`: capitals from U+E000, small capitals from U+E010
+OWN = {0xE000+i+16*small: (c.lower() if small else c)+"."+v for i, (v, (c, *_)) in enumerate(ODD.items()) for small in (0, 1)}
 
 CHARS = [chr(c) for c in [*range(0x20, 0x7f), *range(0xa0, 0x180), 0x218, 0x219, 0x21a, 0x21b, 0x1e9e, 0x2013, 0x2014, 0x2018, 0x2019, 0x201a, 0x201c,
          0x201d, 0x201e, 0x2020, 0x2021, 0x2022, 0x2026, 0x2030, 0x2039, 0x203a, 0x20ac, 0x2116, 0x2122, 0x2190, 0x2191, 0x2192, 0x2193, 0x2212, 0x2260,
@@ -446,7 +448,7 @@ def main():
     glyphs = {".notdef": pen.glyph(), **glyphs}
     adv[".notdef"] = 800
     fb.setupGlyphOrder(list(glyphs))
-    fb.setupCharacterMap({ord(c): n for c, n in chars.items()})
+    fb.setupCharacterMap({**{ord(c): n for c, n in chars.items()}, **OWN})
     fb.setupGlyf(glyphs)
     gt = fb.font["glyf"]
     fb.setupHorizontalMetrics({n: (adv[n], getattr(gt[n], "xMin", 0) or 0) for n in glyphs})
@@ -461,7 +463,7 @@ def main():
         licenseInfoURL="https://openfontlicense.org"), mac=False)
     fb.setupOS2(version=4, sTypoAscender=up, sTypoDescender=-down, sTypoLineGap=0, usWinAscent=max(up, max(g.yMax for g in glyphs.values() if g.numberOfContours)),
                 usWinDescent=max(down, -min(g.yMin for g in glyphs.values() if g.numberOfContours)), sCapHeight=CAP, sxHeight=round(468*TALL*K), usWeightClass=400, usWidthClass=2,
-                fsSelection=0x40 | 0x80, fsType=0, achVendID="NONE", ulCodePageRange1=0x93, ulUnicodeRange1=0x7, ulUnicodeRange2=0)
+                fsSelection=0x40 | 0x80, fsType=0, achVendID="NONE", ulCodePageRange1=0x93, ulUnicodeRange1=0x7, ulUnicodeRange2=1 << 28)
     fb.setupPost(underlinePosition=-200, underlineThickness=70, keepGlyphNames=True)
     fb.setupHead(unitsPerEm=UPM, fontRevision=float(VERSION), created=3850000000, modified=3850000000, flags=0b1011)
     font = fb.font

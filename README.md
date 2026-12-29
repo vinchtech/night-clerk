@@ -49,6 +49,34 @@ Browsers also switch the odd letters off when you use `letter-spacing`. This bri
 h1 { letter-spacing: .02em; font-feature-settings: "calt"; }
 ```
 
+## In Blender and other simple apps
+
+Some apps can't swap letters by themselves, so they show two ordinary O's. Copy one of these words instead, paste it into your app, and choose Night Clerk. It looks strange here, and right as soon as you choose the font.
+
+BLOOD:
+
+```text
+LD
+```
+
+Blood:
+
+```text
+ld
+```
+
+You can also copy them from [`preview.html`](preview.html). To make other words, use these characters:
+
+| Letter | Capital | Small capital |
+| --- | --- | --- |
+| Narrow O | U+E000 | U+E010 |
+| Tilted O | U+E001 | U+E011 |
+| B with a high waist | U+E002 | U+E012 |
+| A with a low bar | U+E003 | U+E013 |
+| Mirrored N | U+E004 | U+E014 |
+| E with a high bar | U+E005 | U+E015 |
+| R with a low bar | U+E006 | U+E016 |
+
 ## Good to know
 
 - **Capitals.** Small letters show as small capitals. Type "Written in Blood" for large and small capitals together, or "BLOOD" for large ones only.

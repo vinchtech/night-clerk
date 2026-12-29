@@ -21,6 +21,11 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: #dc2440; }
 body:has(#lean:not(:checked)) .n { font-feature-settings: "calt" 0; }
 .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); font-size: 54px; text-align: center; }
 .all span { padding: 6px 0; line-height: 1.45; }
+.copy { font-size: min(20vw, 200px); display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; }
+.copy span { user-select: all; }
+button { font: 600 16px/1.5 system-ui, sans-serif; min-height: 44px; padding: 0 20px; background: none; color: inherit; border: 1px solid #5a524f; border-radius: 4px; cursor: pointer; }
+button:focus-visible { outline: 2px solid #dc2440; outline-offset: 4px; }
+.why { max-width: 60ch; }
 .sizes p { overflow-wrap: anywhere; margin-bottom: 14px; }
 </style>
 <body>
@@ -31,6 +36,11 @@ body:has(#lean:not(:checked)) .n { font-feature-settings: "calt" 0; }
 <input class="n try" value="Front Desk" aria-label="Your own text" spellcheck="false" maxlength="60">
 <br><label><input type="checkbox" id="lean" checked> Odd letters</label>
 
+<h2>For Blender and other apps without odd letters</h2>
+<p class="why">Copy the word, paste it into your app and choose Night Clerk. It looks strange until you choose the font.</p>
+<div class="n copy"><span>&#xE002;L&#xE000;&#xE001;D</span><button aria-label="Copy BLOOD">Copy</button></div>
+<div class="n copy"><span>&#xE002;l&#xE010;&#xE011;d</span><button aria-label="Copy Blood">Copy</button></div>
+
 <h2>Names, versions and code</h2>
 <div class="n names"><div>Night Shift</div><div>room_key { }</div><div>Elevator 0.4.1</div><div>fn main() -&gt; Room</div><div>Blood 0.0.25</div><div>[lobby] &lt;T&gt; = #237</div><div>MOTEL &amp; Co.</div><div>~/hotel/floor-2</div></div>
 
@@ -39,5 +49,12 @@ body:has(#lean:not(:checked)) .n { font-feature-settings: "calt" 0; }
 
 <h2>Sizes</h2>
 <div class="n sizes"><p style="font-size:100px">Good morning. Your room is ready.</p><p style="font-size:72px">Good morning. Your room is ready.</p><p style="font-size:48px">Good morning. Your room is ready.</p><p style="font-size:36px">Good morning. Your room is ready.</p></div>
+<script>
+for (const b of document.querySelectorAll(".copy button")) b.onclick = () => {
+  getSelection().selectAllChildren(b.previousElementSibling);
+  b.textContent = document.execCommand("copy") ? "Copied" : "Selected, copy it now";
+  setTimeout(() => { b.textContent = "Copy"; }, 2000);
+};
+</script>
 </body>
 </html>
