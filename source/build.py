@@ -241,7 +241,7 @@ def draw(ch, cs, odd=None):
     return affinity.translate(g, -g.bounds[0], 0)
 
 
-def curves(ring, tol=.7):
+def curves(ring, tol=0.7):
     """Turns a row of points back into lines and curves."""
     p = np.array(ring.coords)[:-1]
     p = p[np.hypot(*(p-np.roll(p, 1, 0)).T) > .05]
@@ -428,7 +428,7 @@ def main():
             "    sub @IO @N' lookup mirror;",                # in, on, session
             "    ignore sub @W @B'; sub @B' lookup high;",   # Blood, Build
             "    ignore sub @W @W @A'; sub @W @A' lookup low;",       # Take, Name
-            "    ignore sub @W @W @R'; sub @W @R' lookup down; sub @R' @O lookup down;".replace("@R' @O lookup down", "@R' lookup down @O"),   # Written, Room
+            "    ignore sub @W @W @R'; sub @W @R' lookup down; sub @R' lookup down @O;",   # Written, Room
             "  } first;",
             "  lookup pair { sub @_slit @O' lookup tilt; sub @O' lookup slit @O; } pair;",
             "  lookup second {",                             # and sometimes one more, but not next to a double O
